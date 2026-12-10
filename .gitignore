@@ -16,14 +16,14 @@ local.properties
 *.safetensors
 
 # Data and run outputs
-data/raw/
-data/processed/
+/data/
 output/
 artifacts/
 
 # Build and cache
 build/
 dist/
+!sources/apigateway-llm-server/web/dist/
 node_modules/
 .gradle/
 .venv/

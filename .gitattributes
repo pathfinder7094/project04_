@@ -1,0 +1,4 @@
+# Windows에서 받아도 셸 스크립트 줄바꿈을 유지합니다
+*.sh text eol=lf
+gradlew text eol=lf
+*.bat text eol=crlf

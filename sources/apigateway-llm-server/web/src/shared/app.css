@@ -1,0 +1,36 @@
+/* The rules Astryx has no prop for (checked: Table props, `astryx search "sticky"`; Text has hasTabularNumbers, so
+   text outside tables uses that). A built CSS file, so style-src 'self' allows it. Hooks are the documented
+   component classes (astryx component Table|Card --detail full). */
+
+/* figures in table cells line up */
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A long table scrolls inside its own wrapper, never the page, and keeps its header row in view. The wrapper
+   already scrolls sideways; giving it the vertical scroll too makes it the box the header sticks to. Not on a phone
+   (T-166, axe scrollable-region-focusable on the real QA answer at 420px): there a few tall rows already pass 70vh,
+   and a box with no link inside cannot be reached by keyboard, so the page scrolls instead (md breakpoint). The same
+   holds on a wide screen: only a table with a link or button inside gets the box (T-166, the 24-row GPU hour table). */
+@media (min-width: 768px) {
+  .astryx-table-scroll-wrapper:has(a[href], button) {
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+.astryx-table-scroll-wrapper thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-background-card);
+}
+/* a table on its own is a cloud panel (theme); inside a card it is part of that card, not a second frame */
+.astryx-card .astryx-table-scroll-wrapper {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+}
+/* the header of a column pinned by useTableStickyColumns stays above the header cells scrolling under it */
+.astryx-table-scroll-wrapper thead th[data-astryx-table-pinned] {
+  z-index: 3;
+}

@@ -1,0 +1,23 @@
+# 실행: docker compose up -d --build    종료: docker compose down
+# QA 화면: http://localhost:8090/qa
+name: project04
+
+services:
+  gateway:
+    build: ./sources/apigateway-llm-server
+    env_file: ./sources/apigateway-llm-server/.env
+    environment:
+      RAG_DATA_DIR: /data
+      PLACE_INDEX_DIR: /data/place_index
+      OLLAMA_URL: http://host.docker.internal:11434/api/generate
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: ""
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8090:8000" # 로그인 기능이 없어 이 PC에서만 엽니다
+    volumes:
+      - ./data:/data:ro # rag_chunks.jsonl, place_index/
+      - hf-cache:/root/.cache/huggingface # Qwen3 토크나이저 (처음 한 번 내려받음)
+
+volumes:
+  hf-cache:

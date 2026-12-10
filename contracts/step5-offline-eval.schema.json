@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "step5-offline-eval.schema.json",
+  "title": "STEP 5 offline eval files (ADR-038)",
+  "description": "Files that let the Colab training VM answer the STEP 5 questions while the trained model is still loaded, so every training run ends with a fine-tuning and performance report. Flow: (1) the gateway's qa.step5_eval exports the exact chat messages it would send online, built from an existing eval directory's frozen retrievals (same passages, same order, same budget) -> prompts file + manifest. (2) The VM generates one answer per prompt with the adapter enabled (SFT) and disabled (Base, same weights and runtime), and writes the answers file. (3) qa.step5_eval ingests the answers file and scores it with the same parser and metrics as an online run. The VM never retrieves, never edits messages and never scores. Files are JSON Lines, one object per line, UTF-8. Exception: a derived set (its folder has step5_prompts.derived.json) is for experiments; its messages were changed on purpose and that file says how.",
+  "type": "object",
+  "oneOf": [
+    {"$ref": "#/$defs/manifest"},
+    {"$ref": "#/$defs/prompt"},
+    {"$ref": "#/$defs/answer"}
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "manifest": {
+      "title": "step5_prompts.manifest.json (one JSON object, not JSON Lines)",
+      "if": { "not": { "required": ["check_of"] } },
+      "then": { "properties": { "count": { "minimum": 20 } } },
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "eval_dir", "created_at", "count", "prompts_sha256", "questions_sha256", "retrievals_sha256", "corpus_version", "generation"],
+      "properties": {
+        "kind": {"const": "manifest"},
+        "schema_version": {"const": 1},
+        "eval_dir": {"type": "string", "description": "Eval directory whose frozen retrievals built the prompts, relative to sources/apigateway-llm-server (e.g. evaluation/dev/dq007-20261203-base-01)."},
+        "created_at": {"type": "string", "format": "date-time"},
+        "check_of": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Present only in a connectivity check set (<set>-check<N>, T-219): the eval set its questions were taken from. Its numbers are never reported as a STEP 5 score."
+        },
+        "count": {"type": "integer", "minimum": 1, "description": "Number of prompt lines. STEP 5 needs at least 20 different questions; only a check set (check_of) may have fewer."},
+        "prompts_sha256": {"$ref": "#/$defs/sha256", "description": "sha256 of the prompts file bytes."},
+        "questions_sha256": {"$ref": "#/$defs/sha256"},
+        "retrievals_sha256": {"$ref": "#/$defs/sha256", "description": "sha256 of the frozen retrievals file in eval_dir."},
+        "corpus_version": {"type": "string"},
+        "generation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["temperature", "max_tokens", "enable_thinking"],
+          "description": "The VM uses exactly these. Equal to the online STEP 5 generation settings (qa.step5_eval GENERATION), except max_tokens, which is refit.context_budget.max_output_tokens when refit is present.",
+          "properties": {
+            "temperature": {"const": 0},
+            "max_tokens": {"type": "integer", "minimum": 1},
+            "enable_thinking": {"const": false}
+          }
+        },
+        "passage_rule": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "function", "min_cap", "select", "token_counter", "context_budget"],
+          "description": "Present when passages were cut by a named rule instead of the fixed head cut to context_budget.max_passage_tokens (T-186, ADR-078). fill-question: one cap per item, the largest (at least min_cap estimated tokens) that keeps every retrieved passage within the input budget counted by token_counter; each passage longer than the cap is cut to the line-start window holding the most distinct question terms (rag.tokenize), the earliest on ties. Retrieval and passage order are the run's. generation.max_tokens is then context_budget.max_output_tokens.",
+          "properties": {
+            "name": {"enum": ["fill-question"]},
+            "function": {"type": "string"},
+            "min_cap": {"type": "integer", "minimum": 1},
+            "select": {"enum": ["question"]},
+            "token_counter": {"type": "string"},
+            "context_budget": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["context_window", "max_output_tokens", "max_passage_tokens"],
+              "properties": {
+                "context_window": {"type": "integer", "minimum": 1},
+                "max_output_tokens": {"type": "integer", "minimum": 1},
+                "max_passage_tokens": {"type": "integer", "minimum": 1}
+              }
+            }
+          }
+        },
+        "golden": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["questions_file", "questions_sha256", "manifest_file", "manifest_sha256"],
+          "description": "Present when the set was built from a golden set (T-170, ADR-076): the golden questions file and its manifest, by sha256.",
+          "properties": {
+            "questions_file": {"type": "string"},
+            "questions_sha256": {"$ref": "#/$defs/sha256"},
+            "manifest_file": {"type": ["string", "null"]},
+            "manifest_sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+          }
+        },
+        "refit": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Present when the prompts were rebuilt for another inference budget than the run's (qa.step5_offline export --infer-window): same questions, frozen retrievals and passage order, passages capped as in the run, the longest prefix that fits kept. generation.max_tokens is then this budget's max_output_tokens.",
+          "required": ["context_budget", "run_context_budget", "token_counter", "prompt_tokens_max", "passages", "items_with_dropped_passages", "items_with_no_passage_kept", "items_whose_gold_passage_was_dropped"],
+          "properties": {
+            "context_budget": {"type": "object", "additionalProperties": false, "required": ["context_window", "max_output_tokens", "max_passage_tokens"], "properties": {"context_window": {"type": "integer", "minimum": 1}, "max_output_tokens": {"type": "integer", "minimum": 1}, "max_passage_tokens": {"type": "integer", "minimum": 1}}},
+            "run_context_budget": {"type": "object", "additionalProperties": false, "required": ["context_window", "max_output_tokens", "max_passage_tokens"], "properties": {"context_window": {"type": "integer", "minimum": 1}, "max_output_tokens": {"type": "integer", "minimum": 1}, "max_passage_tokens": {"type": "integer", "minimum": 1}}},
+            "token_counter": {"type": "object", "additionalProperties": false, "required": ["id", "revision", "tokenizer_json_sha256", "transformers", "rendered_as"], "properties": {"id": {"type": "string"}, "revision": {"type": ["string", "null"]}, "tokenizer_json_sha256": {"$ref": "#/$defs/sha256"}, "transformers": {"type": "string"}, "rendered_as": {"type": "string"}}},
+            "prompt_tokens_max": {"type": "integer", "minimum": 1},
+            "passages": {"type": "object", "additionalProperties": false, "required": ["retrieved", "kept", "dropped"], "properties": {"retrieved": {"type": "integer", "minimum": 0}, "kept": {"type": "integer", "minimum": 0}, "dropped": {"type": "integer", "minimum": 0}}},
+            "items_with_dropped_passages": {"type": "array", "items": {"type": "string"}},
+            "items_with_no_passage_kept": {"type": "array", "items": {"type": "string"}},
+            "items_whose_gold_passage_was_dropped": {"type": "array", "items": {"type": "string"}}
+          }
+        }
+      }
+    },
+    "prompt": {
+      "title": "One line of step5_prompts.jsonl",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "item_id", "domain", "messages", "prompt_sha256"],
+      "properties": {
+        "kind": {"const": "prompt"},
+        "schema_version": {"const": 1},
+        "item_id": {"type": "string", "minLength": 1, "description": "The eval item id used in report.json items."},
+        "domain": {"type": "string"},
+        "messages": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role", "content"],
+            "properties": {"role": {"enum": ["system", "user", "assistant"]}, "content": {"type": "string"}}
+          },
+          "description": "Byte-for-byte the messages the online run sends to the model for this item. Exception: a derived set (its folder has step5_prompts.derived.json) is for experiments; its messages were changed on purpose and that file says how."
+        },
+        "prompt_sha256": {"$ref": "#/$defs/sha256", "description": "sha256 of the UTF-8 JSON of messages serialized with sort_keys, ensure_ascii=false, separators (',', ':')."}
+      }
+    },
+    "answer": {
+      "title": "One line of step5_answers.jsonl (written on the VM)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "schema_version", "item_id", "model_version", "adapter", "prompt_sha256", "text", "finish_reason", "prompt_tokens", "output_tokens", "seconds", "error"],
+      "properties": {
+        "kind": {"const": "answer"},
+        "schema_version": {"const": 1},
+        "item_id": {"type": "string", "minLength": 1},
+        "model_version": {"type": "string", "pattern": "^(base|sft:[a-z0-9][a-z0-9._-]{0,63}(@step[0-9]{4})?)$", "description": "base = adapter disabled on the same loaded weights; sft:<version_tag> = adapter enabled; sft:<version_tag>@stepNNNN = one checkpoint of an eval-only run over several adapter commits (T-201, H-T201-LABEL)."},
+        "adapter": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["hf_repo", "hf_commit_sha"],
+          "properties": {"hf_repo": {"type": "string"}, "hf_commit_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}},
+          "description": "null for base."
+        },
+        "prompt_sha256": {"$ref": "#/$defs/sha256", "description": "Copied from the prompt line; the ingest refuses an answer whose prompt_sha256 does not match."},
+        "text": {"type": "string", "description": "Full raw model output, never shortened."},
+        "finish_reason": {"enum": ["stop", "length", "error"]},
+        "prompt_tokens": {"type": "integer", "minimum": 0},
+        "output_tokens": {"type": "integer", "minimum": 0},
+        "seconds": {"type": "number", "minimum": 0},
+        "error": {"type": ["string", "null"]}
+      }
+    }
+  }
+}

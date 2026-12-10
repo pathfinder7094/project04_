@@ -1,0 +1,174 @@
+{
+ "version": 2,
+ "created_at": "2026-12-03T14:10:08+00:00",
+ "corpus_version": "c-15b962880ff02be0",
+ "name_suffixes": [
+  "본사",
+  "본점",
+  "지점",
+  "영업점",
+  "지사"
+ ],
+ "category_first_suffixes": [
+  "지점",
+  "영업점"
+ ],
+ "categories": [
+  {
+   "key": "bank_branch",
+   "label": "은행 영업점",
+   "tmap_terms": [
+    "은행"
+   ],
+   "domain_tag": "finance_legal_proc"
+  },
+  {
+   "key": "immigration_office",
+   "label": "출입국·외국인관서",
+   "tmap_terms": [
+    "법무부"
+   ],
+   "domain_tag": "legal_statute"
+  },
+  {
+   "key": "corporate_hq",
+   "label": "기업 본사",
+   "tmap_terms": [],
+   "domain_tag": "corporate_dart"
+  },
+  {
+   "key": "public_institution",
+   "label": "공공기관",
+   "tmap_terms": [],
+   "domain_tag": "legal_statute"
+  }
+ ],
+ "entities": [
+  {
+   "name": "HMM",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 10
+  },
+  {
+   "name": "LG전자",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 164
+  },
+  {
+   "name": "SK텔레콤",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 296
+  },
+  {
+   "name": "SK하이닉스",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 160
+  },
+  {
+   "name": "국립항공박물관",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "국민권익위원회",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "국민은행",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 82
+  },
+  {
+   "name": "기아",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 51
+  },
+  {
+   "name": "두나무",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 27
+  },
+  {
+   "name": "삼성전자",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 242
+  },
+  {
+   "name": "상공회의소",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "수도권매립지관리공사",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "이북5도위원회",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "일자리위원회",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "전쟁기념사업회",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "한국고용노동교육원",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "한국농수산식품유통공사",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "한국농어촌공사",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "한국석유공사",
+   "category_key": "public_institution",
+   "domain_tag": "legal_statute",
+   "doc_count": 1
+  },
+  {
+   "name": "한국전력",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 141
+  },
+  {
+   "name": "현대자동차",
+   "category_key": "corporate_hq",
+   "domain_tag": "corporate_dart",
+   "doc_count": 199
+  }
+ ]
+}

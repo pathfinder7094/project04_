@@ -1,0 +1,12 @@
+[
+  {"question": "소상공인 대환대출에 신청하려면 지원 대상 확인서를 발부받은 뒤 어떻게 해", "doc_id": "flmrc:56d00c07e4fe", "domain_tag": "finance_legal_proc"},
+  {"question": "산불 피해 소상공인에 대한 긴급경영안정자금을 어떻게 지원하려 해", "doc_id": "flmrc:d6f30a8e8e09", "domain_tag": "finance_legal_proc"},
+  {"question": "신청 당일에 즉시 대출을 받으려면 어떻게 해야 해", "doc_id": "flmrc:fb7b9b0f3fca", "domain_tag": "finance_legal_proc"},
+  {"question": "재입국허가와 복수재입국허가의 차이점은 무엇이며, 최장 허가기간은 어떻게 되나요?", "doc_id": "korag:출입국관리법_시행규칙.pdf", "domain_tag": "legal_statute"},
+  {"question": "입국허가와 체류자격 외 활동허가 수수료는 얼마인가요?", "doc_id": "korag:출입국관리법_시행규칙.pdf", "domain_tag": "legal_statute"},
+  {"question": "당기 기준 매출액 비중이 가장 높은 사업부문은 무엇이며 그 비중은 얼마인가?", "doc_id": "findart:2001", "domain_tag": "corporate_dart"},
+  {"question": "당기 기준 벌크화물 운송의 USD/MT 값(17.79)과 USD/CBM 값(33.48) 중 어느 쪽 수치가 당기 기준으로 더 큰지 알려달라.", "doc_id": "findart:2001", "domain_tag": "corporate_dart"},
+  {"question": "의료기기의 제조업자나 수입업자가 요양급여대상 여부를 확인할 수 있는 경우와 절차는?", "doc_id": "korag:국민건강보험_요양급여의_기준에_관한_규칙.pdf", "domain_tag": "legal_statute"},
+  {"question": "책임보험에 가입할 수 없는 경우 혁신금융사업자는 어떤 절차를 통해 손해배상 방안을 마련해야 하나요?", "doc_id": "korag:금융혁신지원_특별법_시행령.pdf", "domain_tag": "legal_statute"},
+  {"question": "농어업고용인력지원전문기관의 지정 요건과 지정 절차에 대해 설명해주세요.", "doc_id": "korag:농어업고용인력_지원_특별법_시행령.pdf", "domain_tag": "legal_statute"}
+]

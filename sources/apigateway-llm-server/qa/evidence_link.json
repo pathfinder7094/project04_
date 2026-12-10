@@ -1,0 +1,45 @@
+{
+ "line": 0.67,
+ "line_calibration": {
+  "threshold": 0.67,
+  "tpr": 0.7111,
+  "fpr": 0.2944,
+  "positives": 90,
+  "negatives": 180,
+  "holdout": {
+   "precision": 0.5211,
+   "recall": 0.6981,
+   "positives": 53,
+   "negatives": 106
+  }
+ },
+ "question": 0.22,
+ "question_calibration": {
+  "threshold": 0.22,
+  "tpr": 0.8189,
+  "fpr": 0.0386,
+  "positives": 1204,
+  "negatives": 2408,
+  "holdout": {
+   "precision": 0.8906,
+   "recall": 0.8144,
+   "positives": 1250,
+   "negatives": 2500
+  }
+ },
+ "calibration": {
+  "generated_at": "2026-12-03T13:12:48.348330+00:00",
+  "questions": "qwen3_sft_dev.jsonl",
+  "split": "sha256(doc_id)[0] % 2",
+  "negatives_per_item": 2,
+  "negatives": {
+   "line": "top BM25 chunks of other documents for the question (what qa cites beside the source)",
+   "question": "gold passages of other documents in the same domain (outside the entity/category scope)"
+  },
+  "answers": 29,
+  "failed_answers": 1,
+  "model_version": "qwen3:14b@lan-ollama-cpu",
+  "evidence_quote_exact_in_gold": "17/20",
+  "rule": "link a line to a citation, or back a question with a passage, when its support (share of its tokens in the passage) reaches the threshold"
+ }
+}
