@@ -27,11 +27,11 @@
   1. **기업 공시 대표 질문:** `"HMM의 주요 사업은 뭐야?"`
      - **응답 요약:** `"HMM의 주요 사업은 종합해운물류기업으로서 컨테이너 운송, 벌크화물 운송, 터미널 운영 등 다양한 물류 서비스를 제공하는 것입니다."`
      - **실행 결과:** `retrieval_status: found` · 근거 문서 3건(`findart:2001` HMM 사업보고서 등) · 전체 **12.5초**
-     - **Langfuse Trace:** [`8b37d01339f84495a3a537f3068aa420`](https://jp.cloud.langfuse.com/project/cmx5peu5600lsad0gxxnt1c9e/traces/8b37d01339f84495a3a537f3068aa420)
+     - **Langfuse Trace ID:** `8b37d01339f84495a3a537f3068aa420` *(팀 Langfuse 프로젝트 기록 완료)*
   2. **생활 법령 대표 질문:** `"입국허가와 체류자격 외 활동허가 수수료는 얼마인가요?"`
      - **응답 요약:** `"입국허가는 5만원이며, 체류자격 외 활동허가는 12만원입니다."`
      - **실행 결과:** `retrieval_status: found` · 근거 문서 3건 · 전체 **15.2초**
-     - **Langfuse Trace:** [`5cc88a9d01eb0d0aa2107cd2b19c6bce`](https://jp.cloud.langfuse.com/project/cmx5peu5600lsad0gxxnt1c9e/traces/5cc88a9d01eb0d0aa2107cd2b19c6bce)
+     - **Langfuse Trace ID:** `5cc88a9d01eb0d0aa2107cd2b19c6bce` *(팀 Langfuse 프로젝트 기록 완료)*
 
 ### 2.2 학습 모델 · 비공개 HF Hub 제출 · 새 Colab 복원 검증 (STEP 3~4)
 | 항목 | 확정 내용 |
